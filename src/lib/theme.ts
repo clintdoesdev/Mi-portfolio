@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
+import { seasons, type SeasonId } from "@/lib/seasons";
 import { THEME_COLORS, THEME_STORAGE_KEY, type Theme } from "@/lib/theme-script";
 
 const DARK_QUERY = "(prefers-color-scheme: dark)";
@@ -39,6 +40,15 @@ function storedTheme(): Theme | null {
   }
 }
 
+/** Matches the browser's own bar to the page: the season's background, or the everyday one. */
+export function syncBrowserColor() {
+  const theme = getSnapshot();
+  const season = document.documentElement.getAttribute("data-season") as SeasonId | null;
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute("content", season ? seasons[season][theme].background : THEME_COLORS[theme]);
+}
+
 let transitionTimer: ReturnType<typeof setTimeout> | undefined;
 
 function applyTheme(theme: Theme) {
@@ -49,7 +59,7 @@ function applyTheme(theme: Theme) {
     transitionTimer = setTimeout(() => root.classList.remove("theme-transition"), 500);
   }
   root.setAttribute("data-theme", theme);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLORS[theme]);
+  syncBrowserColor();
 }
 
 // The visitor's pick overrides the device setting. Picking the same theme as the

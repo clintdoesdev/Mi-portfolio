@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { MotionProvider } from "@/components/MotionProvider";
+import { seasonInitScript, seasonStyles } from "@/lib/seasons";
 import { THEME_COLORS, themeInitScript } from "@/lib/theme-script";
 import "./globals.css";
 
@@ -58,7 +59,8 @@ export default function RootLayout({
     >
       <head>
         <meta name="theme-color" content={THEME_COLORS.light} />
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <style dangerouslySetInnerHTML={{ __html: seasonStyles }} />
+        <script dangerouslySetInnerHTML={{ __html: `${seasonInitScript};${themeInitScript}` }} />
       </head>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <MotionProvider>

@@ -70,7 +70,7 @@ export const services = [
   "Web3 (on request)",
 ];
 
-export type KeyVariant = "alpha" | "mod" | "yellow" | "ink";
+export type KeyVariant = "alpha" | "mod" | "accent" | "ink";
 
 export type Keycap = {
   /** Printed legend: a glyph for modifier keys, a small symbol for service keys. */
@@ -90,7 +90,7 @@ export type Keycap = {
 // The hero keyboard: every service and hero tag is a keycap.
 export const keyboardRows: Keycap[][] = [
   [
-    { legend: "esc", variant: "yellow", message: "no escape — just shipping", keys: ["Escape"] },
+    { legend: "esc", variant: "accent", message: "no escape — just shipping", keys: ["Escape"] },
     { legend: "◎", label: "Landing Pages", variant: "alpha", grow: 2 },
     { legend: "✦", label: "Marketing Sites", variant: "alpha", grow: 2 },
     { legend: "∞", label: "SaaS Platforms", variant: "alpha", grow: 2 },
@@ -117,7 +117,7 @@ export const keyboardRows: Keycap[][] = [
     {
       legend: "»",
       label: "Fast delivery",
-      variant: "yellow",
+      variant: "accent",
       grow: 5,
       message: "fast delivery — avg 24h response",
       keys: [" "],

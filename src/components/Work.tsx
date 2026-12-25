@@ -96,7 +96,7 @@ export function Work() {
                           href={project.live}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2.5 text-sm font-bold text-ink shadow-[0_4px_0_#b39800] transition-[transform,box-shadow] hover:translate-y-0.5 hover:shadow-[0_2px_0_#b39800]"
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2.5 text-sm font-bold text-ink shadow-[0_4px_0_var(--accent-deep)] transition-[transform,box-shadow] hover:translate-y-0.5 hover:shadow-[0_2px_0_var(--accent-deep)]"
                         >
                           Live site
                           <ArrowUpRight className="h-4 w-4" />

@@ -1,25 +1,12 @@
-import { site, tickerItems } from "@/lib/data";
+import { SeasonSwitch } from "@/components/season/SeasonSwitch";
+import { Ticker } from "@/components/ui/Ticker";
+import { site } from "@/lib/data";
 
 export function Footer() {
-  const ticker = [...tickerItems, ...tickerItems, ...tickerItems, ...tickerItems];
-
   return (
     <footer className="relative overflow-hidden pt-10">
       <div className="overflow-hidden border-y border-border py-3">
-        <div className="flex w-max animate-marquee gap-8 motion-reduce:animate-none">
-          {ticker.map((item, i) => (
-            <span
-              key={i}
-              aria-hidden={i >= tickerItems.length}
-              className="flex shrink-0 items-center gap-8 whitespace-nowrap font-mono text-sm uppercase tracking-[0.12em] text-muted"
-            >
-              {item}
-              <span aria-hidden className="text-accent">
-                ✦
-              </span>
-            </span>
-          ))}
-        </div>
+        <Ticker />
       </div>
 
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 pt-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
@@ -27,6 +14,7 @@ export function Footer() {
           © {new Date().getFullYear()} {site.name} · {site.role}
         </p>
         <p>Designed &amp; built by {site.name}</p>
+        <SeasonSwitch />
         <a href="#top" className="font-mono text-xs text-foreground underline decoration-accent decoration-2 underline-offset-4">
           back to top ↑
         </a>

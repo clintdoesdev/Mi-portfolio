@@ -28,7 +28,7 @@ export function Terminal({ lines, title }: { lines: TerminalLine[]; title: strin
             transition={{ duration: 0.2 }}
           >
             <p className="break-words">
-              <span className="text-accent">❯</span> <span className="text-white">{line.command}</span>
+              <span className="text-accent-lit">❯</span> <span className="text-white">{line.command}</span>
             </p>
             <p className={`mt-1 break-words ${line.tone === "ok" ? "text-emerald-400" : "text-neutral-400"}`}>
               {line.tone === "ok" ? "✓" : "→"} {line.output}
@@ -36,7 +36,7 @@ export function Terminal({ lines, title }: { lines: TerminalLine[]; title: strin
           </motion.div>
         ))}
         <motion.p variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}>
-          <span className="text-accent">❯</span>{" "}
+          <span className="text-accent-lit">❯</span>{" "}
           <span className="inline-block h-3.5 w-2 translate-y-0.5 animate-caret bg-neutral-300" />
         </motion.p>
       </motion.div>

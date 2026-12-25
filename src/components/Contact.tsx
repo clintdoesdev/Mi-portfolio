@@ -1,3 +1,4 @@
+import { Particles } from "@/components/season/Particles";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { Reveal } from "@/components/ui/Reveal";
@@ -34,6 +35,7 @@ export function Contact() {
           aria-hidden
           className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:radial-gradient(currentColor_1px,transparent_1px)] [background-size:22px_22px]"
         />
+        <Particles onDark className="opacity-70" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
           <div>
             <Eyebrow index="05" tone="inverted">
@@ -65,7 +67,7 @@ export function Contact() {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <MagneticButton
                   href={`mailto:${site.email}`}
-                  className="rounded-xl bg-accent px-6 py-3.5 text-sm font-bold text-ink shadow-[0_6px_0_#b39800] transition-[box-shadow,transform] hover:shadow-[0_3px_0_#b39800] active:shadow-none"
+                  className="rounded-xl bg-accent px-6 py-3.5 text-sm font-bold text-ink shadow-[0_6px_0_var(--accent-deep)] transition-[box-shadow,transform] hover:shadow-[0_3px_0_var(--accent-deep)] active:shadow-none"
                 >
                   Share your requirements
                 </MagneticButton>

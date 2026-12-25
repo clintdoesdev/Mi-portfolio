@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { keyboardRows, services } from "@/lib/data";
+import { seasons } from "@/lib/seasons";
 import { useMediaQuery } from "@/lib/useMediaQuery";
+import { useSeason } from "@/lib/useSeason";
 
 const DEFAULT_MESSAGE = "npm run ship";
 
@@ -17,7 +19,11 @@ export function Keyboard() {
   const boardRef = useRef<HTMLDivElement>(null);
   const keyRefs = useRef<(HTMLDivElement | null)[]>([]);
   const lastUserPress = useRef(0);
-  const [message, setMessage] = useState(DEFAULT_MESSAGE);
+  // Nothing pressed yet: the screen shows the season's message, or the everyday one.
+  const [pressed, setPressed] = useState<string | null>(null);
+  const season = useSeason();
+  const seasonal = season ? seasons[season].messages : null;
+  const message = pressed ?? seasonal?.[0] ?? DEFAULT_MESSAGE;
   const [presses, setPresses] = useState(0);
   const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
 
@@ -40,7 +46,7 @@ export function Keyboard() {
     (index: number) => {
       const el = keyRefs.current[index];
       if (el) el.dataset.pressed = "";
-      setMessage(keys[index].message);
+      setPressed(keys[index].message);
       setPresses((n) => n + 1);
     },
     [keys]
@@ -108,6 +114,7 @@ export function Keyboard() {
     if (reduceMotion) return;
     // Pause while the visitor is scrolling so a key press never repaints mid-scroll.
     let lastScroll = 0;
+    let turn = 0;
     const onScroll = () => {
       lastScroll = Date.now();
     };
@@ -116,12 +123,14 @@ export function Keyboard() {
       if (!visible.current || document.hidden || Date.now() - lastScroll < 800) return;
       if (Date.now() - lastUserPress.current < 5000) return;
       tap(Math.floor(Math.random() * keys.length));
+      // In season, every other ghost press types a seasonal line instead.
+      if (seasonal && turn++ % 2) setPressed(seasonal[(turn >> 1) % seasonal.length]);
     }, 1800);
     return () => {
       window.clearInterval(id);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [keys.length, reduceMotion, tap]);
+  }, [keys.length, reduceMotion, seasonal, tap]);
 
   return (
     <div className="fade-up relative mx-auto w-full max-w-4xl" style={{ animationDelay: "550ms", perspective: "1400px" }}>
@@ -134,22 +143,23 @@ export function Keyboard() {
       <div
         ref={boardRef}
         aria-hidden
-        className="relative rounded-[1.6rem] p-2.5 sm:rounded-[2rem] sm:p-4"
+        className="season-snow relative rounded-[1.6rem] p-2.5 sm:rounded-[2rem] sm:p-4"
         style={{
           transform: "rotateX(16deg)",
           transformOrigin: "50% 100%",
           background: "linear-gradient(180deg, var(--tray), var(--tray-edge))",
           boxShadow:
-            "inset 0 2px 0 rgb(255 255 255 / 0.25), inset 0 -3px 0 rgb(0 0 0 / 0.08), 0 40px 60px -30px rgb(var(--shadow-color) / 0.55)",
+            "inset 0 2px 0 rgb(255 255 255 / 0.25), inset 0 -3px 0 rgb(0 0 0 / 0.08), 0 40px 60px -30px rgb(var(--shadow-color) / 0.55), var(--tray-glow, 0 0 #0000)",
         }}
       >
+        <span className="season-strip" />
         <div className="mb-3 flex items-center justify-between gap-3 px-1 sm:mb-4">
-          <div className="flex min-w-0 flex-1 items-center gap-2 rounded-lg bg-[#0b0b0d] px-3 py-2 font-mono text-[11px] text-accent shadow-[inset_0_1px_4px_rgba(0,0,0,0.7)] sm:max-w-sm sm:text-xs">
+          <div className="flex min-w-0 flex-1 items-center gap-2 rounded-lg bg-[#0b0b0d] px-3 py-2 font-mono text-[11px] text-accent-lit shadow-[inset_0_1px_4px_rgba(0,0,0,0.7)] sm:max-w-sm sm:text-xs">
             <span className="text-emerald-400">❯</span>
             <span key={message + presses} className="typing truncate">
               {message}
             </span>
-            <span className="h-3.5 w-1.5 shrink-0 animate-caret bg-accent" />
+            <span className="h-3.5 w-1.5 shrink-0 animate-caret bg-accent-lit" />
           </div>
           <div className="flex items-center gap-1.5">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]" />

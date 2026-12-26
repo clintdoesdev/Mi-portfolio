@@ -71,7 +71,7 @@ export function WhatIDo() {
           className="mt-8 max-w-5xl text-balance font-display text-[1.85rem] font-bold leading-[1.08] tracking-[-0.03em] text-foreground sm:text-5xl lg:text-[3.6rem]"
         />
 
-        <ul className="mt-16 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <ul className="mt-16 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 max-lg:[&>li:last-child:nth-child(odd)]:col-span-2">
           {skills.map((skill, i) => (
             <SkillTile key={skill.title} skill={skill} index={i} />
           ))}

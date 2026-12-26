@@ -1,6 +1,6 @@
 export const site = {
   name: "Clinton",
-  role: "Full-stack & Web3 Developer",
+  role: "Full-stack Developer",
   tagline: "I build products that ship fast",
   email: "clintdoesdev@gmail.com",
   x: "https://x.com/clintdoesdev",
@@ -11,7 +11,7 @@ export const site = {
 };
 
 export const heroBio =
-  "I'm Clinton — I build websites and digital products end to end. Landing pages, marketing sites, SaaS platforms, dashboards, and everything in between. Working with founders, teams, and businesses across regions.";
+  "I'm Clinton — I build websites and digital products end to end. Landing pages, marketing sites, SaaS platforms, dashboards, automation bots, and everything in between. Working with founders, teams, and businesses across regions.";
 
 export const stats = [
   { value: 3, suffix: "", decimals: 0, label: "Years building" },
@@ -67,6 +67,7 @@ export const services = [
   "Client Websites",
   "APIs & Backends",
   "E-commerce",
+  "Bots & Automation",
   "Web3 (on request)",
 ];
 
@@ -102,6 +103,7 @@ export const keyboardRows: Keycap[][] = [
     { legend: "◍", label: "Client Websites", variant: "alpha", grow: 2 },
     { legend: "⇄", label: "APIs & Backends", variant: "alpha", grow: 2 },
     { legend: "¤", label: "E-commerce", variant: "alpha", grow: 2 },
+    { legend: "↻", label: "Automation Bots", variant: "alpha", grow: 2 },
     { legend: "{ }", variant: "mod", message: "writing clean code", keys: ["{", "}"] },
   ],
   [
@@ -150,6 +152,7 @@ export const skills: {
     to: "#eab308",
     darkText: true,
   },
+  { abbr: "Bo", title: "Bots & Automation", caption: "Bots that take over repetitive work", from: "#fca5a5", to: "#dc2626" },
 ];
 
 export const alsoFamiliar = [

@@ -6,7 +6,6 @@ import { Keyboard } from "@/components/Keyboard";
 import { Garland } from "@/components/season/Garland";
 import { Hologram } from "@/components/season/Hologram";
 import { Particles } from "@/components/season/Particles";
-import { site } from "@/lib/data";
 
 // Splits a line into letters that drop in one after another (see `.char` in globals.css).
 function Letters({ text, from }: { text: string; from: number }) {
@@ -49,17 +48,17 @@ export function Hero() {
         </div>
 
         <h1 className="hero-title mt-5 font-display text-[clamp(3rem,15vw,8rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.01em] [font-stretch:86%] sm:mt-6">
-          <span className="sr-only">{site.role}</span>
+          <span className="sr-only">I build full-stack web apps</span>
           <span aria-hidden className="block">
-            <Letters text="Full-stack" from={0} />
+            <Letters text="I build" from={0} />
           </span>
           <span aria-hidden className="block py-[0.04em]">
             <span className="marker px-[0.08em]">
-              <Letters text="& Web3" from={10} />
+              <Letters text="Full-stack" from={7} />
             </span>
           </span>
           <span aria-hidden className="block">
-            <Letters text="Developer" from={16} />
+            <Letters text="Web apps" from={17} />
             <span
               className="char ml-[0.05em] h-[0.68em] w-[0.1em] align-baseline"
               style={{ "--i": 25 } as CSSProperties}

@@ -23,9 +23,9 @@ const bricolage = Bricolage_Grotesque({
   axes: ["opsz", "wdth"],
 });
 
-const title = "Clinton — Full-stack & Web3 Developer";
+const title = "Clinton — Full-stack Developer";
 const description =
-  "I build websites and digital products end to end — landing pages, marketing sites, SaaS platforms, dashboards, and Web3 apps. Working with founders, agencies, and businesses worldwide.";
+  "I build websites and digital products end to end — landing pages, marketing sites, SaaS platforms, dashboards, and automation bots. Working with founders, agencies, and businesses worldwide.";
 
 export const metadata: Metadata = {
   title,
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     title,
     description,
     url: "https://clintdoesdev.site",
-    siteName: "Clinton | Full-stack & Web3 Developer",
+    siteName: "Clinton | Full-stack Developer",
     type: "website",
   },
   twitter: {

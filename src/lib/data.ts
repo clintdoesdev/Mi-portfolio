@@ -1,3 +1,5 @@
+import type { SkillIconName } from "@/components/ui/SkillIcons";
+
 export const site = {
   name: "Clinton",
   role: "Full-stack Developer",
@@ -71,7 +73,7 @@ export const services = [
   "Web3 (on request)",
 ];
 
-export type KeyVariant = "alpha" | "mod" | "accent" | "ink";
+export type KeyVariant = "alpha" | "mod" | "yellow" | "ink";
 
 export type Keycap = {
   /** Printed legend: a glyph for modifier keys, a small symbol for service keys. */
@@ -91,7 +93,7 @@ export type Keycap = {
 // The hero keyboard: every service and hero tag is a keycap.
 export const keyboardRows: Keycap[][] = [
   [
-    { legend: "esc", variant: "accent", message: "no escape — just shipping", keys: ["Escape"] },
+    { legend: "esc", variant: "yellow", message: "no escape — just shipping", keys: ["Escape"] },
     { legend: "◎", label: "Landing Pages", variant: "alpha", grow: 2 },
     { legend: "✦", label: "Marketing Sites", variant: "alpha", grow: 2 },
     { legend: "∞", label: "SaaS Platforms", variant: "alpha", grow: 2 },
@@ -119,7 +121,7 @@ export const keyboardRows: Keycap[][] = [
     {
       legend: "»",
       label: "Fast delivery",
-      variant: "accent",
+      variant: "yellow",
       grow: 5,
       message: "fast delivery — avg 24h response",
       keys: [" "],
@@ -130,29 +132,29 @@ export const keyboardRows: Keycap[][] = [
 ];
 
 export const skills: {
-  abbr: string;
+  icon: SkillIconName;
   title: string;
   caption: string;
   from: string;
   to: string;
   darkText?: boolean;
 }[] = [
-  { abbr: "Re", title: "React", caption: "Hooks, state & performance", from: "#7dd3fc", to: "#0284c7" },
-  { abbr: "Nx", title: "Next.js", caption: "SSR, SSG & App Router", from: "#52525b", to: "#09090b" },
-  { abbr: "Ts", title: "TypeScript", caption: "Safer refactors, clear contracts", from: "#60a5fa", to: "#1d4ed8" },
-  { abbr: "Nd", title: "Node.js", caption: "APIs, jobs & middleware", from: "#86efac", to: "#15803d" },
-  { abbr: "Db", title: "Databases", caption: "Schemas, indexing & queries", from: "#fdba74", to: "#ea580c" },
-  { abbr: "W3", title: "Web3 & Blockchain", caption: "Contracts, NFTs & wallets", from: "#c4b5fd", to: "#6d28d9" },
-  { abbr: "Ui", title: "UI Systems", caption: "Responsive, animated, accessible", from: "#f9a8d4", to: "#be185d" },
+  { icon: "react", title: "React", caption: "Hooks, state & performance", from: "#7dd3fc", to: "#0284c7" },
+  { icon: "nextjs", title: "Next.js", caption: "SSR, SSG & App Router", from: "#52525b", to: "#09090b" },
+  { icon: "typescript", title: "TypeScript", caption: "Safer refactors, clear contracts", from: "#60a5fa", to: "#1d4ed8" },
+  { icon: "nodejs", title: "Node.js", caption: "APIs, jobs & middleware", from: "#86efac", to: "#15803d" },
+  { icon: "database", title: "Databases", caption: "Schemas, indexing & queries", from: "#fdba74", to: "#ea580c" },
+  { icon: "ethereum", title: "Web3 & Blockchain", caption: "Contracts, NFTs & wallets", from: "#c4b5fd", to: "#6d28d9" },
+  { icon: "palette", title: "UI Systems", caption: "Responsive, animated, accessible", from: "#f9a8d4", to: "#be185d" },
   {
-    abbr: "Py",
+    icon: "card",
     title: "Paystack & Payments",
     caption: "Billing, webhooks, multi-country",
     from: "#fde047",
     to: "#eab308",
     darkText: true,
   },
-  { abbr: "Bo", title: "Bots & Automation", caption: "Bots that take over repetitive work", from: "#fca5a5", to: "#dc2626" },
+  { icon: "bot", title: "Bots & Automation", caption: "Bots that take over repetitive work", from: "#fca5a5", to: "#dc2626" },
 ];
 
 export const alsoFamiliar = [

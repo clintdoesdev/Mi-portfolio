@@ -1,8 +1,7 @@
 "use client";
 
 import { site } from "@/lib/data";
-import { seasons } from "@/lib/seasons";
-import { useSeason } from "@/lib/useSeason";
+import { seasons, useSeason } from "@/lib/seasons";
 
 // What the hero's speech bubble says: hello, or the season's greeting.
 export function Greeting() {

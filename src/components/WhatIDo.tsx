@@ -5,6 +5,7 @@ import type { PointerEvent } from "react";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { HighlightText } from "@/components/ui/HighlightText";
 import { Marquee } from "@/components/ui/Marquee";
+import { SkillIcon } from "@/components/ui/SkillIcons";
 import { Reveal } from "@/components/ui/Reveal";
 import { alsoFamiliar, approach, skills } from "@/lib/data";
 
@@ -41,14 +42,14 @@ function SkillTile({ skill, index }: { skill: (typeof skills)[number]; index: nu
         className="group h-full rounded-3xl border border-border bg-surface p-4 transition-shadow duration-300 hover:shadow-lift sm:p-5"
       >
         <span
-          className="relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-[1.05rem] font-display text-xl font-extrabold tracking-tight shadow-[0_10px_20px_-10px_rgba(0,0,0,0.5),inset_0_-3px_0_rgba(0,0,0,0.15)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-[-6deg] sm:h-16 sm:w-16 sm:text-2xl"
+          className="relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-[1.05rem] shadow-[0_10px_20px_-10px_rgba(0,0,0,0.5),inset_0_-3px_0_rgba(0,0,0,0.15)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-[-6deg] sm:h-16 sm:w-16"
           style={{
             background: `linear-gradient(145deg, ${skill.from}, ${skill.to})`,
             color: skill.darkText ? "#141416" : "#ffffff",
           }}
         >
           <span aria-hidden className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/35 to-transparent" />
-          <span className="relative">{skill.abbr}</span>
+          <SkillIcon name={skill.icon} className="relative h-8 w-8 drop-shadow-[0_2px_2px_rgba(0,0,0,0.22)] sm:h-9 sm:w-9" />
         </span>
         <h3 className="mt-4 font-display text-lg font-bold leading-tight tracking-tight text-foreground sm:text-xl">
           {skill.title}

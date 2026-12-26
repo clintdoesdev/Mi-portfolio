@@ -1,11 +1,9 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import heroPhoto from "../../public/images/clinton-cutout.webp";
+import heroPhoto from "../../public/images/clinton-photo.jpg";
+import { Garland } from "@/components/Garland";
 import { Greeting } from "@/components/Greeting";
 import { Keyboard } from "@/components/Keyboard";
-import { Garland } from "@/components/season/Garland";
-import { Hologram } from "@/components/season/Hologram";
-import { Particles } from "@/components/season/Particles";
 
 // Splits a line into letters that drop in one after another (see `.char` in globals.css).
 function Letters({ text, from }: { text: string; from: number }) {
@@ -28,12 +26,11 @@ export function Hero() {
   return (
     <section id="top" className="relative isolate overflow-hidden pb-16 pt-28 sm:pt-32 lg:pb-24 lg:pt-32">
       <div aria-hidden className="dot-grid pointer-events-none absolute inset-0 -z-10" />
-      <Particles className="-z-10" />
       <Garland />
 
       <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
         <div className="fade-up inline-flex items-end gap-2.5">
-          <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full bg-photo ring-4 ring-surface sm:h-12 sm:w-12">
+          <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full bg-accent ring-4 ring-surface sm:h-12 sm:w-12">
             <Image
               src={heroPhoto}
               alt=""
@@ -47,7 +44,7 @@ export function Hero() {
           </span>
         </div>
 
-        <h1 className="hero-title mt-5 font-display text-[clamp(3rem,15vw,8rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.01em] [font-stretch:86%] sm:mt-6">
+        <h1 className="mt-5 font-display text-[clamp(3rem,15vw,8rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.01em] [font-stretch:86%] sm:mt-6">
           <span className="sr-only">I build full-stack web apps</span>
           <span aria-hidden className="block">
             <Letters text="I build" from={0} />
@@ -77,7 +74,6 @@ export function Hero() {
         </p>
 
         <div className="mt-12 sm:mt-14">
-          <Hologram />
           <Keyboard />
         </div>
       </div>

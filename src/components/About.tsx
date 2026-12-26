@@ -2,7 +2,7 @@
 
 import { motion, useMotionValue, useTransform } from "framer-motion";
 import Image from "next/image";
-import photo from "../../public/images/clinton-cutout.webp";
+import photo from "../../public/images/clinton-photo.jpg";
 import { Counter } from "@/components/ui/Counter";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
@@ -49,13 +49,13 @@ function DevPass() {
         >
           <span aria-hidden className="h-6 w-12 rounded-b-xl rounded-t-md bg-gradient-to-b from-[#d6d6db] to-[#8f8f96] shadow-md" />
           <figure className="shadow-lift -mt-1 w-64 overflow-hidden rounded-3xl bg-white text-neutral-900 sm:w-72">
-            <div className="relative flex items-center justify-between bg-neutral-950 px-5 pb-3 pt-6 font-mono text-[11px] uppercase tracking-widest text-accent-lit">
+            <div className="relative flex items-center justify-between bg-neutral-950 px-5 pb-3 pt-6 font-mono text-[11px] uppercase tracking-widest text-accent">
               <span aria-hidden className="absolute left-1/2 top-2 h-2 w-12 -translate-x-1/2 rounded-full bg-neutral-800" />
               <span>Dev pass</span>
               <span className="text-white/60">No. 001</span>
             </div>
             <div className="p-4 pb-5">
-              <div className="aspect-square overflow-hidden rounded-2xl bg-photo">
+              <div className="aspect-square overflow-hidden rounded-2xl bg-accent">
                 <Image
                   src={photo}
                   alt={`${site.name}, ${site.role.toLowerCase()}`}
